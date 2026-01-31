@@ -1,0 +1,1848 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jason Herman - Expert Plomberie & Chauffage</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #0099DD;
+            --light-blue: #00C8FF;
+            --dark-blue: #1B3A5C;
+            --white: #FFFFFF;
+            --light-gray: #F5F7FA;
+            --medium-gray: #E1E8ED;
+            --text-dark: #1A2332;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            background: var(--white);
+        }
+
+        /* Navbar avec effet glassmorphism */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 102, 204, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .navbar.scrolled {
+            padding: 0.8rem 5%;
+            box-shadow: 0 4px 30px rgba(0, 102, 204, 0.15);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            height: 60px;
+        }
+
+        .logo img {
+            height: 100%;
+            width: auto;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover img {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 1rem;
+            position: relative;
+            transition: color 0.3s ease;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-blue), var(--light-blue));
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: translateX(-50%);
+            border-radius: 3px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-blue);
+        }
+
+        .nav-links a:hover::before {
+            width: 100%;
+        }
+
+        /* Hero Section Ultra-moderne */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, #2d4a66 0%, #3d5a80 50%, #4a6890 100%);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        /* Animated gradient overlay */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 15%;
+            right: 3%;
+            bottom: 0;
+            width: 50%;
+            background-image: url('hero-plumber.jpg');
+            background-size: 85%;
+            background-position: center right;
+            background-repeat: no-repeat;
+            z-index: 1;
+            animation: floatImage 6s ease-in-out infinite;
+        }
+
+        @keyframes floatImage {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to right, 
+                rgba(45, 74, 102, 0.95) 0%, 
+                rgba(61, 90, 128, 0.85) 40%, 
+                rgba(61, 90, 128, 0.4) 55%, 
+                transparent 70%);
+            z-index: 2;
+        }
+
+        /* Particules animées */
+        .particles-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            background: radial-gradient(circle, rgba(0, 200, 255, 0.4), transparent);
+            border-radius: 50%;
+            animation: particleFloat linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(100vh) translateX(0) scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh) translateX(50px) scale(1.5) rotate(180deg);
+                opacity: 0;
+            }
+        }
+
+        .water-animation {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            opacity: 0.15;
+        }
+
+        .water-drop {
+            position: absolute;
+            background: radial-gradient(circle, var(--light-blue), transparent);
+            border-radius: 50%;
+            animation: fall linear infinite;
+            filter: blur(1px);
+        }
+
+        @keyframes fall {
+            0% {
+                top: -10%;
+                opacity: 0.8;
+            }
+            100% {
+                top: 110%;
+                opacity: 0;
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            text-align: left;
+            max-width: 600px;
+            padding: 0 3rem;
+            margin-left: 8%;
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.2rem;
+            font-weight: 900;
+            color: var(--white);
+            margin-bottom: 2rem;
+            line-height: 1.2;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            background: linear-gradient(135deg, #ffffff 0%, #00C8FF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: slideUp 1s cubic-bezier(0.4, 0, 0.2, 1);
+            text-shadow: 0 0 30px rgba(0, 200, 255, 0.3);
+        }
+
+        .hero h1 span {
+            display: block;
+            font-size: 2rem;
+            margin-top: 1rem;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #00C8FF 0%, #0099DD 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 3rem;
+            animation: slideUp 1s cubic-bezier(0.4, 0, 0.2, 1) 0.2s both;
+            line-height: 1.8;
+            max-width: 550px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            animation: slideUp 1s cubic-bezier(0.4, 0, 0.2, 1) 0.4s both;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.3rem 3.5rem;
+            background: linear-gradient(135deg, var(--light-blue) 0%, var(--primary-blue) 100%);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 10px 40px rgba(0, 200, 255, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .cta-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 60px rgba(0, 200, 255, 0.5);
+        }
+
+        .hero-address {
+            color: rgba(255, 255, 255, 0.9);
+            margin-top: 0;
+            font-size: 1.1rem;
+            animation: slideUp 1s cubic-bezier(0.4, 0, 0.2, 1) 0.6s both;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .hero-address::before {
+            content: '📍';
+            font-size: 1.3rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .hero-address p {
+            margin: 0;
+            animation: none;
+        }
+
+        /* Services avec effets 3D */
+        .services {
+            padding: 6rem 5%;
+            background: linear-gradient(180deg, var(--white) 0%, var(--light-gray) 100%);
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            font-weight: 900;
+            text-align: center;
+            background: linear-gradient(135deg, var(--dark-blue) 0%, var(--primary-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-blue), var(--light-blue));
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            margin-bottom: 4rem;
+            opacity: 0.8;
+            margin-top: 2rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 25px;
+            text-align: center;
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 200, 255, 0.15), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .service-card:hover::before {
+            left: 100%;
+        }
+
+        .service-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 200, 255, 0.1), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .service-card:hover::after {
+            opacity: 1;
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: var(--light-blue);
+            box-shadow: 0 25px 50px rgba(0, 153, 221, 0.2);
+        }
+
+        .service-icon {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            display: block;
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            filter: drop-shadow(0 4px 8px rgba(0, 153, 221, 0.3));
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .service-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            color: var(--dark-blue);
+            margin-bottom: 1rem;
+            transition: color 0.3s ease;
+        }
+
+        .service-card:hover h3 {
+            color: var(--primary-blue);
+        }
+
+        .service-card p {
+            color: var(--text-dark);
+            line-height: 1.7;
+            opacity: 0.85;
+            transition: opacity 0.3s ease;
+        }
+
+        .service-card:hover p {
+            opacity: 1;
+        }
+
+        /* Scroll reveal animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-in-scale {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .fade-in-scale.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Autres sections - styles existants optimisés */
+        .realisations {
+            padding: 6rem 5%;
+            background: var(--light-gray);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 320px;
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(0, 153, 221, 0.2);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.15) rotate(2deg);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 61, 122, 0.95), transparent);
+            padding: 2rem;
+            transform: translateY(100%);
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-overlay h3 {
+            color: var(--white);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .gallery-overlay p {
+            color: var(--white);
+            opacity: 0.9;
+        }
+
+        /* Testimonials modernes */
+        .testimonials {
+            padding: 6rem 5%;
+            background: linear-gradient(180deg, var(--white) 0%, var(--light-gray) 100%);
+        }
+
+        .clients-slider {
+            max-width: 1200px;
+            margin: 0 auto 4rem;
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .clients-track {
+            display: flex;
+            gap: 3rem;
+            animation: scroll 35s linear infinite;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .client-logo {
+            min-width: 160px;
+            height: 90px;
+            background: var(--light-gray);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            color: var(--primary-blue);
+            font-size: 1.3rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .client-logo:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 153, 221, 0.2);
+        }
+
+        .reviews-slider {
+            max-width: 100%;
+            overflow: hidden;
+            padding: 2rem 0;
+            margin: 0 auto;
+        }
+
+        .reviews-track {
+            display: flex;
+            gap: 2rem;
+            animation: scrollReviews 45s linear infinite;
+        }
+
+        @keyframes scrollReviews {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .review-card {
+            min-width: 420px;
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--medium-gray);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .review-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 0;
+            background: linear-gradient(180deg, var(--light-blue), var(--primary-blue));
+            transition: height 0.4s ease;
+        }
+
+        .review-card:hover::before {
+            height: 100%;
+        }
+
+        .review-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0, 153, 221, 0.15);
+            border-color: var(--light-blue);
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .reviewer-avatar {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .review-card:hover .reviewer-avatar {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .reviewer-info {
+            flex: 1;
+        }
+
+        .reviewer-name {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 1.05rem;
+            margin-bottom: 0.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .google-icon {
+            width: 22px;
+            height: 22px;
+            flex-shrink: 0;
+        }
+
+        .google-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .reviewer-time {
+            font-size: 0.9rem;
+            color: #5f6368;
+        }
+
+        .stars {
+            display: flex;
+            gap: 3px;
+            margin-bottom: 1.2rem;
+        }
+
+        .star {
+            color: #FBBC04;
+            font-size: 1.3rem;
+            transition: transform 0.2s ease;
+        }
+
+        .review-card:hover .star {
+            transform: scale(1.1);
+        }
+
+        .review-text {
+            color: var(--text-dark);
+            line-height: 1.7;
+            font-size: 1rem;
+        }
+
+        /* Suppliers avec effet moderne */
+        .suppliers {
+            padding: 6rem 5%;
+            background: var(--light-gray);
+        }
+
+        .suppliers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .supplier-card {
+            background: var(--white);
+            padding: 2.5rem 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 1px solid var(--medium-gray);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 160px;
+            cursor: pointer;
+        }
+
+        .supplier-card:hover {
+            border-color: var(--primary-blue);
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 15px 40px rgba(0, 153, 221, 0.15);
+        }
+
+        .supplier-logo-img {
+            max-width: 190px;
+            max-height: 85px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            filter: grayscale(0.3);
+        }
+
+        .supplier-card:hover .supplier-logo-img {
+            transform: scale(1.1);
+            filter: grayscale(0);
+        }
+
+        /* Contact avec glassmorphism */
+        .contact {
+            padding: 6rem 5%;
+            background-image: url('background-contact.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+        }
+
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(27, 58, 92, 0.8), rgba(0, 153, 221, 0.6));
+            backdrop-filter: blur(5px);
+            z-index: 1;
+        }
+
+        .contact > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact .section-title,
+        .contact .section-subtitle {
+            color: var(--white);
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .contact-container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 3.5rem;
+            border-radius: 25px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: var(--dark-blue);
+            margin-bottom: 0.6rem;
+            font-size: 1.05rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1.1rem 1.3rem;
+            border: 2px solid var(--medium-gray);
+            border-radius: 12px;
+            font-family: 'Work Sans', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: var(--white);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 4px rgba(0, 153, 221, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 160px;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 1.4rem;
+            background: linear-gradient(135deg, var(--primary-blue), var(--light-blue));
+            color: var(--white);
+            border: none;
+            border-radius: 12px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            box-shadow: 0 10px 30px rgba(0, 153, 221, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .submit-button:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 50px rgba(0, 153, 221, 0.4);
+        }
+
+        /* Footer moderne */
+        .footer {
+            background: linear-gradient(135deg, #1B3A5C 0%, #0f2438 100%);
+            color: var(--white);
+            padding: 5rem 5% 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-blue), var(--light-blue), var(--primary-blue));
+        }
+
+        /* Lignes diagonales décoratives */
+        .footer::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(135deg, transparent 48%, rgba(0, 200, 255, 0.03) 48%, rgba(0, 200, 255, 0.03) 52%, transparent 52%),
+                linear-gradient(135deg, transparent 48%, rgba(0, 200, 255, 0.02) 48%, rgba(0, 200, 255, 0.02) 52%, transparent 52%);
+            background-size: 150px 150px, 300px 300px;
+            background-position: 0 0, 75px 75px;
+            pointer-events: none;
+            opacity: 0.5;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 4rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-brand {
+            max-width: 400px;
+        }
+
+        .footer-logo {
+            margin-bottom: 2rem;
+        }
+
+        .footer-logo img {
+            height: 85px;
+            filter: drop-shadow(0 4px 10px rgba(0, 200, 255, 0.3));
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .footer-logo img:hover {
+            transform: scale(1.05);
+        }
+
+        .footer-description {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            display: inline-block;
+            position: relative;
+            padding-left: 0;
+        }
+
+        .footer-links a::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            width: 0;
+            height: 2px;
+            background: var(--light-blue);
+            transition: width 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--light-blue);
+            padding-left: 8px;
+        }
+
+        .footer-links a:hover::before {
+            width: 100%;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            color: var(--white);
+            font-size: 1.5rem;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .social-links a:hover {
+            color: var(--white);
+            transform: translateY(-5px);
+            background: linear-gradient(135deg, var(--primary-blue), var(--light-blue));
+            border-color: var(--light-blue);
+            box-shadow: 0 10px 25px rgba(0, 200, 255, 0.3);
+        }
+
+        .back-to-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.9rem 1.8rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            margin-top: 2rem;
+        }
+
+        .back-to-top:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: var(--light-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 200, 255, 0.2);
+        }
+
+        .back-to-top::before {
+            content: '↑';
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .footer-bottom {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-bottom p {
+            opacity: 0.7;
+            font-size: 0.95rem;
+        }
+
+        /* Responsive footer */
+        @media (max-width: 968px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .footer-brand {
+                max-width: 100%;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .hero::before {
+                width: 70%;
+                right: 0;
+            }
+
+            .hero-content {
+                margin-left: 0;
+                padding: 0 2rem;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero h1 span {
+                font-size: 1.6rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .services-grid,
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-button {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <img src="Logo.png" alt="Jason Herman Plomberie">
+        </div>
+        <ul class="nav-links">
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#realisations">Réalisations</a></li>
+            <li><a href="#testimonials">Témoignages</a></li>
+            <li><a href="#fournisseurs">Fournisseurs</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero">
+        <div class="particles-container"></div>
+        <div class="water-animation"></div>
+        <div class="hero-content">
+            <h1>
+                JASON HERMAN
+                <span>& Chauffage</span>
+            </h1>
+            <p>Solutions professionnelles pour tous vos besoins en plomberie. Disponibles 24/7 pour vous servir.</p>
+            
+            <div class="hero-buttons">
+                <a href="#contact" class="cta-button">Devis Gratuit</a>
+            </div>
+
+            <div class="hero-address">
+                <p>1, rue de l'Assomption, 75016 Paris</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <h2 class="section-title fade-in">Nos Services</h2>
+        <p class="section-subtitle fade-in">Des solutions complètes pour tous vos besoins</p>
+        <div class="services-grid">
+            <div class="service-card fade-in-scale">
+                <span class="service-icon">🚰</span>
+                <h3>Installation Sanitaire</h3>
+                <p>Installation complète de salles de bains, cuisines et systèmes sanitaires modernes avec garantie.</p>
+            </div>
+            <div class="service-card fade-in-scale">
+                <span class="service-icon">🔧</span>
+                <h3>Réparation Express</h3>
+                <p>Intervention rapide 24/7 pour fuites, canalisations bouchées et urgences plomberie.</p>
+            </div>
+            <div class="service-card fade-in-scale">
+                <span class="service-icon">♨️</span>
+                <h3>Chauffage & Climatisation</h3>
+                <p>Installation et maintenance de systèmes de chauffage, chaudières et climatisation.</p>
+            </div>
+            <div class="service-card fade-in-scale">
+                <span class="service-icon">🏗️</span>
+                <h3>Travaux Neufs</h3>
+                <p>Plomberie complète pour constructions neuves, rénovations et extensions.</p>
+            </div>
+            <div class="service-card fade-in-scale">
+                <span class="service-icon">💧</span>
+                <h3>Traitement d'Eau</h3>
+                <p>Systèmes de filtration, adoucisseurs d'eau et solutions écologiques.</p>
+            </div>
+            <div class="service-card fade-in-scale">
+                <span class="service-icon">🔍</span>
+                <h3>Détection de Fuites</h3>
+                <p>Technologie de pointe pour localiser et réparer les fuites invisibles.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Réalisations Section -->
+    <section id="realisations" class="realisations">
+        <h2 class="section-title fade-in">Nos Réalisations</h2>
+        <p class="section-subtitle fade-in">Des projets réussis qui parlent d'eux-mêmes</p>
+        <div class="gallery-grid">
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=600" alt="Salle de bain moderne">
+                <div class="gallery-overlay">
+                    <h3>Salle de Bain Luxe</h3>
+                    <p>Rénovation complète - Paris 16ème</p>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?w=600" alt="Installation cuisine">
+                <div class="gallery-overlay">
+                    <h3>Cuisine Contemporaine</h3>
+                    <p>Installation sanitaire premium - Neuilly</p>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1604709177225-055f99402ea3?w=600" alt="Système chauffage">
+                <div class="gallery-overlay">
+                    <h3>Chauffage Central</h3>
+                    <p>Chaudière haute performance - Versailles</p>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?w=600" alt="Travaux neufs">
+                <div class="gallery-overlay">
+                    <h3>Immeuble Neuf</h3>
+                    <p>Plomberie complète - Saint-Cloud</p>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=600" alt="Rénovation">
+                <div class="gallery-overlay">
+                    <h3>Rénovation Totale</h3>
+                    <p>Appartement haussmannien - Paris 8ème</p>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?w=600" alt="Installation moderne">
+                <div class="gallery-overlay">
+                    <h3>Installation Écologique</h3>
+                    <p>Système économie d'eau - Boulogne</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+        <h2 class="section-title fade-in">Ils Nous Font Confiance</h2>
+        <p class="section-subtitle fade-in">Nos clients partenaires</p>
+        
+        <div class="clients-slider">
+            <div class="clients-track">
+                <div class="client-logo">BOUYGUES</div>
+                <div class="client-logo">VINCI</div>
+                <div class="client-logo">EIFFAGE</div>
+                <div class="client-logo">NEXITY</div>
+                <div class="client-logo">ICADE</div>
+                <div class="client-logo">SOGEPROM</div>
+                <div class="client-logo">BOUYGUES</div>
+                <div class="client-logo">VINCI</div>
+                <div class="client-logo">EIFFAGE</div>
+                <div class="client-logo">NEXITY</div>
+                <div class="client-logo">ICADE</div>
+                <div class="client-logo">SOGEPROM</div>
+            </div>
+        </div>
+
+        <h3 class="section-title fade-in" style="font-size: 2rem; margin-top: 3rem;">Avis Clients</h3>
+        <div class="reviews-slider">
+            <div class="reviews-track">
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-avatar">👨</div>
+                        <div class="reviewer-info">
+                            <div class="reviewer-name">
+                                Gunes Pilar
+                                <span class="google-icon"><img src="google-logo.png" alt="Google"></span>
+                            </div>
+                            <div class="reviewer-time">il y a 1 année</div>
+                        </div>
+                    </div>
+                    <div class="stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="review-text">trop professionnel trop propre travail... il ya responsable agréable m.sacha</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-avatar" style="background: #0099DD; color: white; font-weight: bold;">L</div>
+                        <div class="reviewer-info">
+                            <div class="reviewer-name">
+                                Lahina Mathieu
+                                <span class="google-icon"><img src="google-logo.png" alt="Google"></span>
+                            </div>
+                            <div class="reviewer-time">il y a 1 année</div>
+                        </div>
+                    </div>
+                    <div class="stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="review-text">Super ! Belle prestation, il m'a débouché mon évier !</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-avatar">🔴</div>
+                        <div class="reviewer-info">
+                            <div class="reviewer-name">
+                                Oren Zittoun
+                                <span class="google-icon"><img src="google-logo.png" alt="Google"></span>
+                            </div>
+                            <div class="reviewer-time">il y a 1 année</div>
+                        </div>
+                    </div>
+                    <div class="stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="review-text">Super plombier !</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-avatar">👩</div>
+                        <div class="reviewer-info">
+                            <div class="reviewer-name">
+                                Marie Dupont
+                                <span class="google-icon"><img src="google-logo.png" alt="Google"></span>
+                            </div>
+                            <div class="reviewer-time">il y a 6 mois</div>
+                        </div>
+                    </div>
+                    <div class="stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="review-text">Service impeccable ! Intervention rapide et efficace. Je recommande vivement.</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-avatar" style="background: #34A853; color: white; font-weight: bold;">P</div>
+                        <div class="reviewer-info">
+                            <div class="reviewer-name">
+                                Pierre Laurent
+                                <span class="google-icon"><img src="google-logo.png" alt="Google"></span>
+                            </div>
+                            <div class="reviewer-time">il y a 3 mois</div>
+                        </div>
+                    </div>
+                    <div class="stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="review-text">Excellent travail, très professionnel. Prix honnête et travail soigné.</p>
+                </div>
+                <!-- Duplicates -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-avatar">👨</div>
+                        <div class="reviewer-info">
+                            <div class="reviewer-name">
+                                Gunes Pilar
+                                <span class="google-icon"><img src="google-logo.png" alt="Google"></span>
+                            </div>
+                            <div class="reviewer-time">il y a 1 année</div>
+                        </div>
+                    </div>
+                    <div class="stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="review-text">trop professionnel trop propre travail... il ya responsable agréable m.sacha</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-avatar" style="background: #0099DD; color: white; font-weight: bold;">L</div>
+                        <div class="reviewer-info">
+                            <div class="reviewer-name">
+                                Lahina Mathieu
+                                <span class="google-icon"><img src="google-logo.png" alt="Google"></span>
+                            </div>
+                            <div class="reviewer-time">il y a 1 année</div>
+                        </div>
+                    </div>
+                    <div class="stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="review-text">Super ! Belle prestation, il m'a débouché mon évier !</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-avatar">🔴</div>
+                        <div class="reviewer-info">
+                            <div class="reviewer-name">
+                                Oren Zittoun
+                                <span class="google-icon"><img src="google-logo.png" alt="Google"></span>
+                            </div>
+                            <div class="reviewer-time">il y a 1 année</div>
+                        </div>
+                    </div>
+                    <div class="stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="review-text">Super plombier !</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-avatar">👩</div>
+                        <div class="reviewer-info">
+                            <div class="reviewer-name">
+                                Marie Dupont
+                                <span class="google-icon"><img src="google-logo.png" alt="Google"></span>
+                            </div>
+                            <div class="reviewer-time">il y a 6 mois</div>
+                        </div>
+                    </div>
+                    <div class="stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="review-text">Service impeccable ! Intervention rapide et efficace. Je recommande vivement.</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-avatar" style="background: #34A853; color: white; font-weight: bold;">P</div>
+                        <div class="reviewer-info">
+                            <div class="reviewer-name">
+                                Pierre Laurent
+                                <span class="google-icon"><img src="google-logo.png" alt="Google"></span>
+                            </div>
+                            <div class="reviewer-time">il y a 3 mois</div>
+                        </div>
+                    </div>
+                    <div class="stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="review-text">Excellent travail, très professionnel. Prix honnête et travail soigné.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Suppliers Section -->
+    <section id="fournisseurs" class="suppliers">
+        <h2 class="section-title fade-in">Nos Fournisseurs</h2>
+        <p class="section-subtitle fade-in">Partenaires de qualité pour des matériaux d'excellence</p>
+        <div class="suppliers-grid">
+            <div class="supplier-card fade-in-scale">
+                <img src="logo-atlantic.png" alt="Atlantic" class="supplier-logo-img">
+            </div>
+            <div class="supplier-card fade-in-scale">
+                <img src="logo-thermor.png" alt="Thermor" class="supplier-logo-img">
+            </div>
+            <div class="supplier-card fade-in-scale">
+                <img src="logo-saunier.png" alt="Saunier Duval" class="supplier-logo-img">
+            </div>
+            <div class="supplier-card fade-in-scale">
+                <img src="logo-roca.png" alt="Roca" class="supplier-logo-img">
+            </div>
+            <div class="supplier-card fade-in-scale">
+                <img src="logo-pum.png" alt="PUM Plastiques" class="supplier-logo-img">
+            </div>
+            <div class="supplier-card fade-in-scale">
+                <img src="logo-parexlanko.png" alt="Parexlanko" class="supplier-logo-img">
+            </div>
+            <div class="supplier-card fade-in-scale">
+                <img src="logo-plateforme.png" alt="La Plateforme du Bâtiment" class="supplier-logo-img">
+            </div>
+            <div class="supplier-card fade-in-scale">
+                <img src="logo-grohe.png" alt="Grohe" class="supplier-logo-img">
+            </div>
+            <div class="supplier-card fade-in-scale">
+                <img src="logo-geberit.png" alt="Geberit" class="supplier-logo-img">
+            </div>
+            <div class="supplier-card fade-in-scale">
+                <img src="logo-frisquet.png" alt="Frisquet" class="supplier-logo-img">
+            </div>
+            <div class="supplier-card fade-in-scale">
+                <img src="logo-leblanc.png" alt="e.l.m. leblanc" class="supplier-logo-img">
+            </div>
+            <div class="supplier-card fade-in-scale">
+                <img src="logo-dedietrich.png" alt="De Dietrich" class="supplier-logo-img">
+            </div>
+            <div class="supplier-card fade-in-scale">
+                <img src="logo-delafon.png" alt="Jacob Delafon" class="supplier-logo-img">
+            </div>
+            <div class="supplier-card fade-in-scale">
+                <img src="logo-porcher.png" alt="Porcher" class="supplier-logo-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section id="contact" class="contact">
+        <h2 class="section-title fade-in">Contactez-Nous</h2>
+        <p class="section-subtitle fade-in">Demandez votre devis gratuit en moins de 24h</p>
+        <div class="contact-container fade-in">
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="name">Nom complet *</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Téléphone *</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="service">Type de service</label>
+                    <input type="text" id="service" name="service" placeholder="Installation, réparation, urgence...">
+                </div>
+                <div class="form-group">
+                    <label for="message">Message *</label>
+                    <textarea id="message" name="message" required placeholder="Décrivez votre projet ou votre problème..."></textarea>
+                </div>
+                <button type="submit" class="submit-button">Envoyer la demande</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <!-- Brand Section -->
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <img src="Logo.png" alt="Jason Herman">
+                </div>
+                <p class="footer-description">
+                    Expert en plomberie et chauffage à Paris. Solutions professionnelles pour améliorer votre confort et garantir des installations durables.
+                </p>
+                <div class="social-links">
+                    <a href="#" title="Facebook" aria-label="Facebook">📘</a>
+                    <a href="#" title="Instagram" aria-label="Instagram">📷</a>
+                    <a href="#" title="LinkedIn" aria-label="LinkedIn">💼</a>
+                    <a href="#" title="Twitter" aria-label="Twitter">🐦</a>
+                </div>
+                <a href="#accueil" class="back-to-top">Retour en haut</a>
+            </div>
+
+            <!-- Site Map Section -->
+            <div class="footer-section">
+                <h3>Plan du Site</h3>
+                <ul class="footer-links">
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#realisations">Réalisations</a></li>
+                    <li><a href="#testimonials">Témoignages</a></li>
+                    <li><a href="#fournisseurs">Fournisseurs</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Legal Section -->
+            <div class="footer-section">
+                <h3>Informations</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Mentions Légales</a></li>
+                    <li><a href="#">Politique de Confidentialité</a></li>
+                    <li><a href="#">Conditions Générales</a></li>
+                    <li><a href="#">Plan du Site</a></li>
+                </ul>
+                <div style="margin-top: 2rem; color: rgba(255, 255, 255, 0.8);">
+                    <p style="margin-bottom: 0.5rem;">📍 1, rue de l'Assomption<br>75016 Paris</p>
+                    <p style="margin-bottom: 0.5rem;">📞 01 40 50 26 26</p>
+                    <p>✉️ contact@jasonherman.fr</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2024 Jason Herman Plomberie & Chauffage - Tous droits réservés</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect avec smooth transition
+        let lastScroll = 0;
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // Smooth scrolling amélioré
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offset = 80;
+                    const targetPosition = target.offsetTop - offset;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Création des gouttes d'eau animées
+        function createWaterDrops() {
+            const waterAnimation = document.querySelector('.water-animation');
+            const numberOfDrops = 25;
+
+            for (let i = 0; i < numberOfDrops; i++) {
+                const drop = document.createElement('div');
+                drop.className = 'water-drop';
+                
+                const size = Math.random() * 20 + 5;
+                drop.style.width = size + 'px';
+                drop.style.height = size + 'px';
+                drop.style.left = Math.random() * 100 + '%';
+                drop.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                drop.style.animationDelay = Math.random() * 5 + 's';
+                
+                waterAnimation.appendChild(drop);
+            }
+        }
+
+        // Création des particules animées
+        function createParticles() {
+            const container = document.querySelector('.particles-container');
+            const numberOfParticles = 15;
+
+            for (let i = 0; i < numberOfParticles; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                const size = Math.random() * 100 + 50;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = (Math.random() * 15 + 10) + 's';
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                
+                container.appendChild(particle);
+            }
+        }
+
+        createWaterDrops();
+        createParticles();
+
+        // Intersection Observer pour les animations au scroll
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    // Délai progressif pour effet cascade
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 100);
+                }
+            });
+        }, observerOptions);
+
+        // Observer tous les éléments avec animation
+        document.querySelectorAll('.fade-in, .fade-in-scale').forEach(element => {
+            observer.observe(element);
+        });
+
+        // Form submission avec animation
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const button = this.querySelector('.submit-button');
+            const originalText = button.textContent;
+            button.textContent = 'ENVOI EN COURS...';
+            button.disabled = true;
+            button.style.transform = 'scale(0.95)';
+            
+            setTimeout(() => {
+                button.textContent = '✓ MESSAGE ENVOYÉ !';
+                button.style.background = 'linear-gradient(135deg, #28a745, #20c997)';
+                button.style.transform = 'scale(1)';
+                
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.style.background = '';
+                    button.style.transform = '';
+                    button.disabled = false;
+                    this.reset();
+                }, 3000);
+            }, 1500);
+        });
+
+        // Pause animations on hover
+        const reviewsTrack = document.querySelector('.reviews-track');
+        const clientsTrack = document.querySelector('.clients-track');
+        
+        if (reviewsTrack) {
+            reviewsTrack.addEventListener('mouseenter', () => {
+                reviewsTrack.style.animationPlayState = 'paused';
+            });
+            reviewsTrack.addEventListener('mouseleave', () => {
+                reviewsTrack.style.animationPlayState = 'running';
+            });
+        }
+
+        if (clientsTrack) {
+            clientsTrack.addEventListener('mouseenter', () => {
+                clientsTrack.style.animationPlayState = 'paused';
+            });
+            clientsTrack.addEventListener('mouseleave', () => {
+                clientsTrack.style.animationPlayState = 'running';
+            });
+        }
+
+        // Parallax effect pour le hero au scroll
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const heroContent = document.querySelector('.hero-content');
+            const parallaxSpeed = 0.5;
+            
+            if (heroContent && scrolled < window.innerHeight) {
+                heroContent.style.transform = `translateY(${scrolled * parallaxSpeed}px)`;
+            }
+        });
+
+        // Animation des étoiles au survol des reviews
+        document.querySelectorAll('.review-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.querySelectorAll('.star').forEach((star, index) => {
+                    setTimeout(() => {
+                        star.style.transform = 'scale(1.2) rotate(15deg)';
+                    }, index * 50);
+                });
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.querySelectorAll('.star').forEach(star => {
+                    star.style.transform = 'scale(1) rotate(0deg)';
+                });
+            });
+        });
+
+        // Effet de typing pour le titre (optionnel)
+        console.log('%c🔧 Jason Herman Plomberie - Site créé avec passion! 💧', 
+                    'font-size: 20px; font-weight: bold; color: #00C8FF;');
+    </script>
+</body>
+</html>
